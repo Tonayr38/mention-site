@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mention : l'appli iPhone pour réviser le bac 2027</title>
+<meta name="description" content="Appli iPhone de révision du bac 2027, général et technologique (STMG, ST2S, STI2D, STL) : 168 fiches, 867 cartes, 790 QCM, 48 sujets corrigés et 31 méthodes. Une matière de socle gratuite par filière, Pass Bac 2027 à 9,99 € TTC payé une fois. Bêta gratuite visée en février 2027.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Mention">
+<meta property="og:title" content="Mention : l'appli iPhone pour réviser le bac 2027">
+<meta property="og:description" content="168 fiches, 867 cartes, 790 QCM et 48 sujets corrigés pour le bac général et les bacs technologiques STMG, ST2S, STI2D et STL. Une matière de socle gratuite par filière, Pass Bac 2027 à 9,99 € TTC payé une fois.">
+<meta property="og:image" content="https://mention-app.fr/captures/og.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mention : écrans Aujourd'hui, fiche de cours et Réviser de l'appli iPhone">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Inter';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/inter-400.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/inter-500.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-600.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/inter-700.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/inter-tight-600.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/inter-tight-700.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:800;font-style:normal;font-display:swap;src:url(fonts/inter-tight-800.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1715);--ink:light-dark(#10201c,#e6eee9);--mut:light-dark(#4d5f5a,#a3b5ae);--g:#00463c;--g2:light-dark(#00463c,#7fd1b9);--lime:light-dark(#e6f5c8,#1b2d1f);--soft:light-dark(#f2f6f4,#13211e);--mk:#ffe866;--co:#ff6f59;--co2:light-dark(#c93a24,#ff8e7c);--line:light-dark(#dbe4e0,#25372f);--card:light-dark(#ffffff,#13211e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,44px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:inherit}
+img,svg{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--co);outline-offset:3px;border-radius:6px}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{font-size:18px;color:var(--mut);max-width:62ch}
+.hl{background:var(--mk);color:#1f2600;border-radius:4px;padding:0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 22px;border-radius:14px;border:0;font-weight:700;text-decoration:none;font-size:16px}
+.btn.p{background:var(--co);color:#2a0b05}
+.btn.p:hover{background:#ff8670}
+.btn.s{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.g{background:var(--g);color:#fff}
+.small{font-size:13px;color:var(--mut)}
+
+/* bandeau brouillon */
+.draft{background:#10201c;color:#e6eee9;font-size:13px;text-align:center;padding:8px 16px}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;padding:10px max(5vw,16px);border-bottom:1px solid #ffffff1f}
+nav.top .in{display:flex;align-items:center;gap:18px;flex-wrap:nowrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px "Inter Tight",sans-serif;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--lime);display:grid;place-items:center}
+:root .logo i{background:#e6f5c8}
+.nl{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nl a{text-decoration:none;padding:10px 12px;border-radius:10px;color:#d9ebe2;font-weight:500}
+.nl a:hover{background:#ffffff14;color:#fff}
+nav .btn{min-height:44px;padding:8px 16px}
+@media(max-width:760px){.nl{display:none}nav .btn{margin-left:auto}}
+@media(min-width:761px) and (max-width:819px){.nl a[href="#parents"],.nl a[href="#faq"]{display:none}}
+@media(min-width:761px) and (max-width:1000px){nav.top .in{gap:10px}.nl{gap:0}.nl a{padding:8px 7px;font-size:15px;white-space:nowrap}nav .btn{padding:8px 14px;white-space:nowrap}.logo{font-size:18px}}
+.skip{position:absolute;left:12px;top:-80px;z-index:50;background:#fff;color:#00463c;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+
+/* hero */
+.hero{background:var(--g);color:#fff;padding-top:clamp(28px,5vw,64px);padding-bottom:0;overflow:hidden}
+.hg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:end}
+@media(max-width:880px){.hg{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.02;margin:16px 0 18px}
+.hero .lead{color:#d2e6dd;font-size:clamp(17px,1.6vw,20px)}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#ffffff17;border:1px solid #ffffff2b;border-radius:999px;padding:6px 14px;font-size:14px;color:#e6f5c8}
+.chip b{width:8px;height:8px;border-radius:50%;background:var(--co);box-shadow:0 0 0 4px #ff6f5940}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
+.hero .btn.s{color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 clamp(32px,5vw,64px);padding:0;list-style:none;color:#cfe3da;font-size:15px}
+.trust li{display:flex;gap:8px;align-items:center}
+.trust svg{width:18px;height:18px;flex:none;color:#b8e986}
+.stagep{display:flex;justify-content:center;align-self:end}
+
+/* captures de l'appli */
+.shot{display:block;width:min(100%,320px);height:auto;filter:drop-shadow(0 24px 40px #00000059)}
+.hero .stagep{align-self:center;padding-bottom:clamp(24px,4vw,48px)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin:28px 0 0;padding:0;list-style:none}
+.shots li{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.shots .shot{width:min(100%,300px);filter:drop-shadow(0 16px 28px #00000033)}
+.shots b{display:block}
+.shots span{color:var(--mut);font-size:15px}
+
+.swipe{display:none}@media(max-width:820px){.swipe{display:block;margin:12px 0 0}}
+@media(max-width:820px){.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding-bottom:8px}.shots li{flex:0 0 72%;scroll-snap-align:center}.shots .shot{width:100%;filter:none}}
+
+/* chiffres */
+.figs{background:var(--lime);padding-block:clamp(24px,3vw,36px)}
+.fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:820px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fg div{font-size:15px;color:var(--ink)}
+.fg b{display:block;font:800 clamp(32px,4vw,46px)/1 "Inter Tight",sans-serif;color:var(--g2);margin-bottom:4px}
+
+/* pourquoi */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:28px}
+@media(max-width:820px){.why{grid-template-columns:minmax(0,1fr)}}
+.why article{border-top:3px solid var(--g2);padding-top:16px}
+.why p{color:var(--mut)}
+
+/* essai carte */
+.tryb{background:var(--soft)}
+.tg2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:880px){.tg2{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.steps li>span{width:40px;height:40px;border-radius:12px;background:var(--g);color:#fff;display:grid;place-items:center;font:800 18px "Inter Tight",sans-serif}
+.steps p{color:var(--mut);margin:2px 0 0}
+.deck{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,28px)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:14px;color:var(--mut)}
+.subj{font-weight:700;color:var(--g2)}
+.fc{perspective:1000px;height:240px;cursor:pointer;margin-bottom:14px}
+.fc .f{position:relative;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.on .f{transform:rotateY(180deg)}
+.fc .s{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px;background:var(--lime);color:var(--ink)}
+.fc .s.b{transform:rotateY(180deg);background:var(--g);color:#fff}
+.fc .q{font:700 clamp(20px,2.4vw,24px)/1.25 "Inter Tight",sans-serif}
+.fc .s.b .hl{color:#1f2600}
+.fc .hint{font-size:13px;color:var(--mut)}
+.fc .s.b .hint{color:#cfe3da}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ans button{min-height:52px;border-radius:14px;border:0;font-weight:700;font-size:15px}
+.ans .ko{background:#ffe3dd;color:#7a1d0e}
+.ans .ok{background:var(--g);color:#fff}
+.ans button:disabled{cursor:default}
+.res{margin-top:14px;font-size:15px;min-height:48px}
+.res b{color:var(--g2)}
+.sched{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.sched span{font-size:13px;border-radius:8px;padding:3px 8px;background:var(--soft);border:1px solid var(--line)}
+.sched span.n{background:var(--mk);color:#3a3300;border-color:transparent;font-weight:700}
+
+/* fonctionnalités */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:980px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feats{grid-template-columns:minmax(0,1fr)}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.feat .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--lime);color:var(--g2);margin-bottom:14px}
+.feat .ic svg{width:24px;height:24px}
+.feat p{color:var(--mut);margin:0}
+.feat .fr{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--g2)}
+
+/* calendrier */
+.calb{background:var(--g);color:#fff}
+.calb .lead{color:#d2e6dd}
+.tl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;margin-top:34px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:#ffffff38}
+.tl div{position:relative;padding:30px 10px 0 0}
+.tl div::before{content:"";position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;background:var(--g);border:3px solid #b8e986}
+.tl div.bac::before{border-color:var(--mk);background:var(--mk)}
+.tl div.app::before{background:transparent;border:3px dashed #cfe3da}
+.tl div.app b{color:#cfe3da}
+.tl b{display:block;font:800 18px/1.15 "Inter Tight",sans-serif}
+.tl span{display:block;font-size:14px;color:#d2e6dd;margin-top:4px}
+@media(max-width:880px){.tl{grid-template-columns:minmax(0,1fr);gap:18px;padding-left:4px}.tl::before{left:13px;right:auto;top:6px;bottom:6px;width:3px;height:auto}.tl div{padding:0 0 0 40px}.tl div::before{left:4px;top:2px}}
+.calb .small{color:#b9d3c8;margin-top:22px}
+
+/* prix */
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:28px;align-items:stretch}
+@media(max-width:820px){.pg{grid-template-columns:minmax(0,1fr)}}
+.plan{border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,32px);background:var(--card);display:flex;flex-direction:column}
+.plan.pass{background:var(--g);color:#fff;border-color:var(--g);position:relative}
+.plan .nm{font:700 20px "Inter Tight",sans-serif}
+.plan .pz{font:800 clamp(44px,5vw,60px)/1 "Inter Tight",sans-serif;margin:14px 0 4px}
+.plan .pz small{font:600 16px Inter,sans-serif;opacity:.85}
+.plan .old{font-size:15px;margin-bottom:14px}
+.plan.pass .old{color:#e6f5c8}
+.plan ul{list-style:none;padding:0;margin:14px 0 22px;display:grid;gap:10px;flex:1}
+.plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.plan li svg{width:20px;height:20px;margin-top:2px;color:var(--g2)}
+.plan.pass li svg{color:#b8e986}
+.plan.pass .btn.p{width:100%}
+.plan .btn.s{width:100%}
+.badge{position:absolute;top:-14px;right:22px;background:var(--mk);color:#3a3300;font-weight:700;font-size:14px;border-radius:999px;padding:5px 14px}
+.cmp{margin-top:36px;background:var(--soft);border-radius:24px;padding:clamp(20px,3vw,32px)}
+.cmp h3{margin-bottom:16px}
+
+/* parents */
+.par{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:880px){.par{grid-template-columns:minmax(0,1fr)}}
+.pl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:600px){.pl{grid-template-columns:minmax(0,1fr)}}
+.pl li{background:var(--lime);border-radius:18px;padding:18px}
+.pl b{display:block;font:700 18px "Inter Tight",sans-serif;margin-bottom:4px}
+.pl span{color:var(--mut);font-size:15px}
+
+/* histoire */
+.story{background:var(--soft)}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+@media(max-width:880px){.sg{grid-template-columns:minmax(0,1fr)}}
+blockquote{margin:0;font:600 clamp(22px,2.6vw,30px)/1.3 "Inter Tight",sans-serif}
+blockquote+p{margin-top:16px;color:var(--mut)}
+.prof{align-self:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.prof p{color:var(--mut)}
+
+/* FAQ */
+.faq>*{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 44px 18px 0;font:700 18px/1.35 "Inter Tight",sans-serif;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font:500 30px/1 Inter,sans-serif;color:var(--g2)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin:0 0 18px;max-width:70ch}
+
+/* contact */
+.ctb{background:var(--g);color:#fff}
+.cg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:880px){.cg{grid-template-columns:minmax(0,1fr)}}
+.ctb .lead{color:#d2e6dd}
+form{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,30px);display:grid;gap:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.who{display:flex;gap:8px;flex-wrap:wrap;border:0;padding:0;margin:0}
+.who legend{font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.who label{display:flex;align-items:center;gap:8px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.who input{width:auto;min-height:0;accent-color:var(--g)}
+.chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-weight:400;font-size:14px;color:var(--mut)}
+.chk input{width:20px;height:20px;min-height:0;accent-color:var(--g);margin-top:2px}
+form .btn{width:100%}
+.ok-msg{display:none;background:var(--lime);border-radius:14px;padding:14px;font-size:15px}
+.ok-msg.on{display:block}
+.err{color:var(--co2);font-size:14px;min-height:0}
+
+/* footer */
+footer{background:#0b1513;color:#b9cbc4;font-size:14px;padding:36px max(5vw,16px)}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between}
+footer p{margin:0 0 6px;max-width:70ch}
+footer a{color:#e6eee9}
+
+.cov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.cov>div{border-radius:20px;padding:22px;background:var(--lime)}
+.cov>div+div{background:var(--soft);border:1px solid var(--line)}
+.cov p{margin:0;color:var(--mut)}
+@media(max-width:600px){.cov{grid-template-columns:minmax(0,1fr)}}
+.ans button:disabled{opacity:.7;filter:grayscale(.6)}
+:root{--radio:light-dark(#00463c,#7fd1b9);--ko-bg:light-dark(#ffe3dd,#4a221b);--ko-ink:light-dark(#7a1d0e,#ffd2c8)}
+.who input,.chk input{accent-color:var(--radio)}
+.ans .ko{background:var(--ko-bg);color:var(--ko-ink)}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--co2);box-shadow:0 0 0 2px var(--co2)}
+.chk input[aria-invalid=true]{outline:2px solid var(--co2);outline-offset:2px}
+.hg{align-items:center}.stagep{align-self:end}
+.plan ul{align-content:start}
+.sg blockquote{margin-top:20px;padding-left:16px;border-left:4px solid var(--co)}
+@media(max-width:760px){nav.top .in{flex-wrap:nowrap;gap:10px}.logo{font-size:17px}.logo i{width:30px;height:30px}nav .btn{padding:8px 12px;font-size:15px;white-space:nowrap}}
+@media(max-width:600px){.cta .btn{flex:1 1 100%}.feat{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:14px;padding:18px}.feat .ic{grid-row:span 3;margin:0}}
+@media(max-width:820px){.plan.pass{order:-1;margin-bottom:14px}}
+@media(max-width:880px){.hg>div:first-child{display:contents}.chip{order:1}.hero h1{order:2;margin:12px 0}.hero .lead{order:3}.hero .stagep{order:4;padding:18px 0 6px}.hero .stagep .shot{width:min(62%,230px)}.hero .cta{order:5;margin:14px 0 10px}.trust{order:6;margin:8px 0 28px}}
+@media(max-width:600px){.cta{justify-content:center}.cta .btn{text-align:center}.plan .btn{text-align:center}.prof .btn{align-self:center}}
+@media(max-width:1100px) and (min-width:881px){.tl{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:28px}.tl::before{display:none}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#principal">Aller au contenu</a>
+
+
+<nav class="top" aria-label="Navigation principale"><div class="in">
+ <a class="logo" href="#haut"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="6" width="13" height="15" rx="3" fill="#00463c" opacity=".45"/><rect x="7" y="3" width="13" height="15" rx="3" fill="#00463c"/><path d="M10.5 10.5l2 2 4-4" stroke="#e6f5c8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Mention</a>
+ <div class="nl">
+  <a href="#essai">Comment ça marche</a>
+  <a href="#contenu">Contenu</a>
+  <a href="#prix">Prix</a>
+  <a href="#parents">Parents</a>
+  <a href="#faq">FAQ</a>
+ </div>
+ <a class="btn p" href="#contact">Bêta gratuite</a>
+</div></nav>
+
+<main id="principal">
+
+<header class="band hero" id="haut"><div class="in hg">
+ <div>
+  <span class="chip"><b></b>Appli iPhone en finition · bêta gratuite visée en février 2027</span>
+  <h1>Ton bac, révisé un peu chaque jour.</h1>
+  <p class="lead">168 fiches de cours, 867 cartes, 790 QCM, 48 sujets corrigés et 31 méthodes, pour le bac général et les bacs technologiques STMG, ST2S, STI2D et STL. L'appli te dit quoi revoir aujourd'hui, et quand.</p>
+  <div class="cta">
+   <a class="btn p" href="#contact">M'inscrire à la bêta gratuite</a>
+   <a class="btn s" href="#essai">Retourner une carte</a>
+  </div>
+  <ul class="trust">
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Gratuit pour commencer</li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Pass Bac payé une fois, sans abonnement</li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Zéro pub, aucune donnée collectée par l'appli</li>
+  </ul>
+ </div>
+ <div class="stagep">
+  <img class="shot" src="captures/accueil.webp" width="375" height="780" fetchpriority="high" alt="Capture de l'appli sur iPhone, écran Aujourd'hui : 145 jours avant la philo, objectif du jour de 9 cartes sur 20, série de 8 jours et prochaines dates Parcoursup">
+ </div>
+</div></header>
+
+<section class="figs" aria-label="Le contenu en chiffres"><div class="in fg band" style="padding-block:0">
+ <div><b>168</b>fiches de cours</div>
+ <div><b>867</b>cartes de révision</div>
+ <div><b>790</b>questions de QCM</div>
+ <div><b>48</b>sujets corrigés, dont 4 dossiers complets</div>
+</div></section>
+
+<section class="band"><div class="in">
+ <h2>Une appli pour ton bac : général, STMG, ST2S, STI2D ou STL.</h2>
+ <p class="lead">Mention couvre le bac général et les bacs technologiques STMG, ST2S, STI2D et STL. Les études supérieures (BTS, BUT, L1) sont annoncées comme bientôt disponibles dans l'appli. C'est une appli iPhone, sans version web, sans compte, sans pub et sans suivi, et elle fonctionne hors connexion.</p>
+ <div class="why">
+  <article><h3>Ta filière, ton programme</h3><p>Bac général : tronc commun (philosophie, enseignement scientifique, histoire-géo) et 8 spécialités (maths, physique-chimie, SVT, SES, HGGSP, NSI, HLP, LLCE anglais). Bac technologique : STMG (tronc commun et 4 spécialités : mercatique, gestion et finance, RHC, SIG), ST2S, STI2D et STL.</p></article>
+  <article><h3>Tu retiens vraiment</h3><p>La révision espacée te remontre chaque notion juste avant que tu l'oublies. Tu révises au bon moment, sans tout relire, et tu arrives en juin sans tout rattraper la dernière semaine.</p></article>
+  <article><h3>Ton année au même endroit</h3><p>Le compte à rebours des épreuves, les dates Parcoursup, l'entraînement au Grand oral : pas besoin de jongler entre cinq applis et trois sites.</p></article>
+ </div>
+</div></section>
+
+<section class="band tryb" id="essai"><div class="in tg2">
+ <div>
+  <h2>Teste une carte. Là, maintenant.</h2>
+  <p class="lead">Retourne la carte, réponds honnêtement, et regarde quand elle reviendra. C'est tout le principe.</p>
+  <ol class="steps">
+   <li><span>1</span><div><h3>Tu ouvres l'appli</h3><p>Elle te propose les cartes du jour, mélangées entre tes matières, pour 10 minutes environ.</p></div></li>
+   <li><span>2</span><div><h3>Tu réponds</h3><p>« Je savais » ou « À revoir ». Les mots‑clés à connaître par cœur sont surlignés, comme sur une fiche.</p></div></li>
+   <li><span>3</span><div><h3>L'appli planifie le reste</h3><p>Sue du premier coup, une notion revient dans 3 jours, puis 7, 14 et 30 jours. Ratée, elle revient dès demain et repart du début.</p></div></li>
+  </ol>
+ </div>
+ <div class="deck">
+  <div class="dh"><span class="subj" id="dSubj">Droit</span><span id="dPos">Carte 1 sur 3</span></div>
+  <div class="fc" id="card" role="button" tabindex="0" aria-pressed="false" aria-label="Retourner la carte">
+   <div class="f">
+    <div class="s"><div class="q" id="dQ"></div><div class="hint">Touche la carte pour voir la réponse</div></div>
+    <div class="s b"><div id="dA" style="font-size:17px;line-height:1.5"></div><div class="hint">Alors, tu savais ?</div></div>
+   </div>
+  </div>
+  <div class="ans">
+   <button class="ko" id="bKo" disabled>À revoir</button>
+   <button class="ok" id="bOk" disabled>Je savais</button>
+  </div>
+  <div class="res" id="dRes" aria-live="polite">Retourne la carte pour répondre.</div>
+  <p class="small" style="margin:10px 0 0">Ces 3 cartes viennent de l'appli. Vérifie toi‑même : la carte de droit reprend l'article 1128 du Code civil, à lire sur <a href="https://www.legifrance.gouv.fr/">Légifrance</a>.</p>
+ </div>
+</div></section>
+
+<section class="band" id="ecrans"><div class="in">
+ <h2>L'appli, écran par écran</h2>
+ <p class="lead">Tes fiches avec les mots‑clés surlignés, tes cartes à répétition espacée et tes examens blancs chronométrés.</p>
+ <p class="small swipe">Fais glisser pour voir les 3 écrans →</p>
+ <ul class="shots">
+  <li><img class="shot" src="captures/cours.webp" width="375" height="780" loading="lazy" alt="Fiche de cours de droit « Le contrat » : mots‑clés surlignés en jaune, bouton Cacher les mots‑clés, encadrés Astuce et Piège"><div><b>Fiches de cours</b><span>L'essentiel de chaque chapitre, une astuce et le piège à éviter. Cache les mots‑clés pour te tester.</span></div></li>
+  <li><img class="shot" src="captures/carte.webp" width="375" height="780" loading="lazy" alt="Écran Réviser : carte de droit « Qui sont le débiteur et le créancier d'une obligation ? » avec les boutons À revoir et Je savais, puis un QCM de droit"><div><b>Cartes de révision</b><span>Tu retournes la carte, tu dis si tu savais, l'appli planifie la suite. Les QCM sont juste en dessous.</span></div></li>
+  <li><img class="shot" src="captures/qcm.webp" width="375" height="780" loading="lazy" alt="Examen blanc de droit : question 1 sur 20, trois réponses au choix et chronomètre à 19 min 57 s"><div><b>Examen blanc</b><span>20 questions en 20 minutes, noté sur 20. Chaque réponse est ensuite corrigée et expliquée.</span></div></li>
+ </ul>
+ <p class="small" style="margin-top:18px">Vraies captures de l'appli sur iPhone simulé (décembre 2026), en mode clair ; le texte des fiches et des cartes est celui de l'appli. Les chiffres de progression sont des exemples, et l'appli publiée peut encore évoluer.</p>
+</div></section>
+
+<section class="band" id="contenu"><div class="in">
+ <h2>Ce qu'il y a dedans, matière par matière.</h2>
+ <p class="lead">Chaque fiche et chaque carte est rédigée à partir des programmes officiels du bac général et des bacs technologiques. Tu repères une erreur ? Écris‑nous par le formulaire en bas de page : elle est corrigée dans la mise à jour suivante.</p>
+ <div class="feats" id="feats"></div>
+ <div class="cov"><div><h3>Dans l'appli</h3><p>8 filières dans l'appli. Bac général : tronc commun (philosophie, enseignement scientifique, histoire-géo) et 8 spécialités (maths, physique-chimie, SVT, SES, HGGSP, NSI, HLP, LLCE anglais). Bac technologique : STMG (tronc commun et 4 spécialités : mercatique, gestion et finance, RHC, SIG), ST2S, STI2D et STL. 168 fiches, 867 cartes, 790 QCM, 31 méthodes et 48 sujets corrigés.</p></div><div><h3>Bientôt disponibles</h3><p>Études supérieures (BTS, BUT, L1), annoncées comme bientôt disponibles dans l'appli.</p></div></div>
+</div></section>
+
+<section class="band calb"><div class="in">
+ <h2>L'appli connaît ton calendrier 2027.</h2>
+ <p class="lead">Les dates officielles sont déjà dedans : elle sait ce qui arrive, et elle te le rappelle à temps.</p>
+ <div class="tl" id="tl"></div>
+ <p class="small">Dates du bac 2027 publiées au Bulletin officiel de l'Éducation nationale et calendrier Parcoursup 2027, relevés le 19 décembre 2026 : à revérifier sur <a href="https://www.education.gouv.fr/">education.gouv.fr</a> et <a href="https://www.parcoursup.gouv.fr/">parcoursup.gouv.fr</a>. Ronds en pointillés : bêta et sortie de l'appli, dates visées, pas encore garanties.</p>
+</div></section>
+
+<section class="band" id="prix"><div class="in">
+ <h2>Gratuit pour commencer. Puis un seul paiement, jusqu'au bac.</h2>
+ <p class="lead">Pas d'abonnement, pas de résiliation à gérer : le Pass Bac se paie une seule fois et reste valable jusqu'au 31 juillet 2027.</p>
+ <div class="pg">
+  <div class="plan">
+   <div class="nm">Gratuit</div>
+   <div class="pz">0 €</div>
+   <div class="old small">Sans limite de durée, sans carte bancaire</div>
+   <ul id="lFree"></ul>
+   <a class="btn s" href="#contact">M'inscrire à la bêta</a>
+  </div>
+  <div class="plan pass">
+   <div class="nm">Pass Bac 2027</div>
+   <div class="pz">9,99 € <small>TTC</small></div>
+   <div class="old">Paiement unique, valable jusqu'au 31 juillet 2027. Même prix quelle que soit la date d'achat.</div>
+   <ul id="lPass"></ul>
+   <p class="small" style="color:#cfe3da;margin:-10px 0 16px">Études supérieures (BTS, BUT, L1) : bientôt disponibles.</p>
+   <a class="btn p" href="#contact">Tester le Pass gratuitement en bêta</a>
+  </div>
+ </div>
+ <div class="cmp"><h3>Remboursement et garanties</h3><p style="margin:0;color:var(--mut)">Pas de renouvellement automatique, rien à résilier. Les achats passent par l'App Store ; une demande de remboursement se fait directement auprès d'Apple. Si un contenu ne fonctionne pas comme annoncé, écris‑nous aussi : la garantie légale de conformité des contenus numériques s'applique.</p></div>
+</div></section>
+
+<section class="band story" id="parents"><div class="in par">
+ <div>
+  <h2>Parents : un seul paiement, zéro pub, aucune donnée collectée par l'appli.</h2>
+  <p class="lead">9,99 € TTC, une seule fois jusqu'au bac : moins qu'une heure de cours particulier.</p>
+ </div>
+ <ul class="pl">
+  <li><b>Aucune publicité</b><span>Rien ne distrait votre enfant pendant qu'il révise, et aucune pub n'est ciblée sur lui.</span></li>
+  <li><b>Aucune donnée collectée dans l'appli</b><span>Pas de compte à créer. La progression reste sur le téléphone, rien n'est envoyé sur un serveur.</span></li>
+  <li><b>Pas d'abonnement caché</b><span>Le Pass Bac est payé une fois. Il ne se renouvelle pas tout seul.</span></li>
+  <li><b>Paiement par Apple</b><span>L'achat passe par l'App Store : nous ne voyons ni nom ni carte bancaire.</span></li>
+ </ul>
+</div></section>
+
+<section class="band"><div class="in sg">
+ <div>
+  <h2>Faite par un élève de STMG, pour toutes les filières du bac.</h2>
+  <blockquote>Ayrton cherchait une appli qui colle à son programme et qui le fasse vraiment retenir. Elle n'existait pas : il l'a codée.</blockquote>
+  <p>Élève de terminale STMG, il la conçoit pour réviser son propre bac 2027.</p>
+ </div>
+ <div class="prof">
+  <h3>Vous êtes professeur ?</h3>
+  <p>Vous pouvez recevoir l'accès complet pour relire une matière et signaler ce qui doit être corrigé. Chaque retour d'enseignant est lu et traité, et vos classes pourront rejoindre la bêta.</p>
+  <a class="btn g" href="#contact" id="profBtn">Me contacter en tant que prof</a>
+ </div>
+</div></section>
+
+<section class="band story" id="faq"><div class="in faq">
+ <h2>Questions fréquentes</h2>
+ <div id="faqL"></div>
+</div></section>
+
+<section class="band ctb" id="contact"><div class="in cg">
+ <div>
+  <h2>Rejoins la bêta gratuite.</h2>
+  <p class="lead">Laisse ton prénom et ton e‑mail : tu reçois l'invitation à la bêta TestFlight dès qu'elle ouvre (objectif : février 2027), puis un message le jour de la sortie. Une question ou une remarque ? Écris aussi ici.</p>
+  <p class="lead" style="font-size:16px">Pendant la bêta, tout est débloqué gratuitement : tes retours décident de ce qui sera corrigé avant la sortie. La bêta passe par TestFlight, l'appli de test d'Apple, qui nous transmet ton adresse e‑mail Apple, les rapports de plantage et les retours que tu choisis d'envoyer.</p>
+ </div>
+ <form id="form" novalidate>
+  <div class="two">
+   <label for="fName">Prénom<input id="fName" name="prenom" autocomplete="given-name" required aria-describedby="fErr"></label>
+   <label for="fMail">E‑mail<input id="fMail" name="email" type="email" autocomplete="email" required aria-describedby="fErr"></label>
+  </div>
+  <fieldset class="who">
+   <legend>Tu es</legend>
+   <label><input type="radio" name="profil" id="fEl" value="Élève" checked>Élève</label>
+   <label><input type="radio" name="profil" id="fPa" value="Parent">Parent</label>
+   <label><input type="radio" name="profil" id="fPr" value="Professeur">Professeur</label>
+  </fieldset>
+  <label for="fSpe">Ta filière<select id="fSpe" name="filiere"><option value="" selected>Choisis…</option><option>Bac général</option><option>STMG</option><option>ST2S</option><option>STI2D</option><option>STL</option><option>Études supérieures (bientôt disponibles)</option><option>Autre / je ne sais pas encore</option></select></label>
+  <label for="fMsg">Message (facultatif)<textarea id="fMsg" name="message" placeholder="Ta question, ta classe, ton lycée…"></textarea></label>
+  <label class="chk" for="fOk"><input type="checkbox" id="fOk" required aria-describedby="fErr"><span>J'accepte de recevoir l'invitation à la bêta et un e‑mail à la sortie de Mention.</span></label>
+  <label class="chk" for="fAge"><input type="checkbox" id="fAge" required aria-describedby="fErr"><span>J'ai 15 ans ou plus, ou j'ai moins de 15 ans et un parent fait l'inscription avec moi et donne son accord.</span></label>
+  <p class="small" style="margin:0">Responsable du traitement : Ayrton Oinard-Jedrzejovski (entrepreneur individuel — SIRET en cours d'attribution) (<a href="mailto:contact@mention-app.fr">contact@mention-app.fr</a>). Ton prénom, ton e‑mail, ton profil (élève, parent ou professeur) et, si tu le choisis, ta filière et ton message servent uniquement à t'envoyer l'invitation à la bêta, l'e‑mail de sortie et une réponse à ta question, sur la base de ton consentement. Ils ne sont ni partagés, ni vendus, ni utilisés pour de la publicité, et sont supprimés au plus tard le 31 juillet 2027. Tu peux retirer ton consentement et demander à accéder à tes données, à les corriger ou à les effacer à tout moment en écrivant à cette adresse. En cas de désaccord, tu peux saisir la CNIL (<a href="https://www.cnil.fr/">cnil.fr</a>). Détails : <a href="confidentialite.html">politique de confidentialité</a>.</p>
+  <div class="err" id="fErr" role="alert"></div>
+  <button class="btn p" type="submit">Préparer mon e‑mail d'inscription</button>
+  <div class="ok-msg" id="fDone" role="status"></div>
+ </form>
+</div></section>
+
+<footer><div class="in">
+ <div>
+  <p><b style="color:#fff">Mention</b>, appli iPhone de révision pour le bac général et les bacs technologiques STMG, ST2S, STI2D et STL.</p>
+  <p>Mention n'est pas une application officielle de l'Éducation nationale. Contenus rédigés à partir des programmes officiels publiés au Bulletin officiel.</p>
+  <p>Apple, iPhone et App Store sont des marques d'Apple Inc.</p>
+  <p id="confid"><b style="color:#fff">Confidentialité.</b> L'appli ne collecte aucune donnée personnelle : tout reste sur le téléphone. L'inscription à la bêta collecte un prénom, un e‑mail et, si tu le choisis, ta filière, sur la base de ton consentement, uniquement pour t'envoyer l'invitation et l'e‑mail de sortie. Pendant la bêta, TestFlight (Apple) nous transmet aussi l'adresse e‑mail Apple du testeur, les rapports de plantage et les retours qu'il envoie, utilisés uniquement pour corriger l'appli et supprimés à la fin de la bêta. Ces données sont supprimées au plus tard le 31 juillet 2027 ; tu peux y accéder, les corriger ou les faire effacer à tout moment, et saisir la CNIL (cnil.fr).</p>
+  <p id="mentions"><b style="color:#fff">Mentions légales.</b> Éditeur et responsable du traitement : Ayrton Oinard-Jedrzejovski (entrepreneur individuel — SIRET en cours d'attribution). Contact : <a href="mailto:contact@mention-app.fr">contact@mention-app.fr</a>. Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (pages.github.com).</p>
+ </div>
+ <div>
+  <p><a href="mailto:contact@mention-app.fr">Contact : contact@mention-app.fr</a></p>
+  <p><a href="confidentialite.html">Politique de confidentialité</a></p>
+   <p><a href="#confid">Confidentialité (appli et inscription à la bêta)</a></p>
+  <p><a href="#mentions">Mentions légales</a></p>
+  <p><a href="#haut">Haut de page</a></p>
+ </div>
+</div></footer>
+
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const ck='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const no='<svg viewBox="0 0 24 24" aria-hidden="true" style="opacity:.45"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+
+/* chiffres et listes */
+const FREE=[[1,'1 matière de socle complète par filière : droit et économie en STMG, enseignement scientifique et histoire-géo en général, STSS en ST2S, I2D en STI2D, biochimie en STL'],[1,'Le calendrier du bac et de Parcoursup'],[1,'3 sujets corrigés STMG'],[1,'Révision espacée, jusqu\u2019à 20 cartes par jour'],[0,'Les autres matières de ta filière'],[0,'Statistiques détaillées']];
+const PASS=['Les 168 fiches, les 867 cartes, les 790 QCM et les 31 méthodes','Bac général, STMG (tronc commun et 4 spécialités), ST2S, STI2D et STL','Les 48 sujets corrigés, dont 40 sujets STMG avec 4 dossiers complets, et l\u2019examen blanc (20 questions en 20 min, noté sur 20)','Le Grand oral : entraînement chronométré (20 + 10 + 10 min), tes 2 questions et ta liste de préparation','Révision espacée sans limite et statistiques détaillées'];
+$('lFree').innerHTML=FREE.map(([y,t])=>`<li>${y?ck:no}<span${y?'':' style="opacity:.6"'}>${t}</span></li>`).join('');
+$('lPass').innerHTML=PASS.map(t=>`<li>${ck}<span>${t}</span></li>`).join('');
+
+
+/* fonctionnalités */
+const I={
+ card:'<rect x="3" y="6" width="13" height="15" rx="3" fill="currentColor" opacity=".4"/><rect x="8" y="3" width="13" height="15" rx="3" fill="currentColor"/>',
+ doc:'<path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="currentColor" opacity=".4"/><rect x="7" y="10" width="10" height="2.2" rx="1" fill="currentColor"/><rect x="7" y="14.5" width="7" height="2.2" rx="1" fill="currentColor"/>',
+ qcm:'<circle cx="6" cy="7" r="2.6" fill="currentColor"/><rect x="11" y="5.8" width="10" height="2.4" rx="1.2" fill="currentColor"/><circle cx="6" cy="16" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="11" y="14.8" width="10" height="2.4" rx="1.2" fill="currentColor" opacity=".45"/>',
+ sujet:'<rect x="4" y="2" width="16" height="20" rx="2.5" fill="currentColor" opacity=".4"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ philo:'<path d="M12 3c4.4 0 8 3.1 8 7 0 3.9-3.6 7-8 7-.9 0-1.7-.1-2.5-.3L5 19l1-3.6C4.8 14 4 12.1 4 10c0-3.9 3.6-7 8-7z" fill="currentColor"/>',
+ mic:'<rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3" fill="currentColor" opacity=".4"/><rect x="7" y="2" width="2.2" height="6" rx="1" fill="currentColor"/><rect x="14.8" y="2" width="2.2" height="6" rx="1" fill="currentColor"/><rect x="6" y="12" width="5" height="5" rx="1.2" fill="currentColor"/>',
+ chart:'<rect x="3" y="12" width="4" height="9" rx="1.5" fill="currentColor"/><rect x="10" y="7" width="4" height="14" rx="1.5" fill="currentColor"/><rect x="17" y="3" width="4" height="18" rx="1.5" fill="currentColor" opacity=".45"/>',
+ off:'<path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.6" fill="currentColor"/>'
+};
+const F=[
+ ['card','Cartes à révision espacée','867 cartes qui reviennent au bon moment, selon ce que tu sais déjà. 10 minutes par jour, mélangées entre tes matières.','Gratuit jusqu\u2019à 20 cartes par jour'],
+ ['doc','168 fiches de cours','Pour le bac général et les bacs technologiques STMG, ST2S, STI2D et STL, chacune avec les mots‑clés à savoir par cœur surlignés. Cache‑les pour te tester en relisant.','1 matière de socle gratuite par filière'],
+ ['qcm','790 QCM et examens blancs','Vérifie en deux minutes un chapitre, avec l\u2019explication de chaque réponse. Examen blanc de 20 questions en 20 minutes, noté sur 20. Le Quiz du jour te propose 10 questions chaque jour, « Mes erreurs » te refait passer les questions ratées, et la révision express te chronomètre sur 5, 10 ou 15 minutes.',''],
+ ['sujet','48 sujets corrigés et 31 méthodes','Des entraînements écrits pour l\u2019appli, avec chronomètre et corrigé détaillé, dont 40 sujets STMG avec 4 dossiers complets au format de l\u2019épreuve (2 h en droit et en économie, 4 h en management). Plus 31 méthodes d\u2019épreuves.','3 sujets STMG en gratuit'],
+ ['philo','Philosophie','Les notions du programme de la voie technologique, des repères clairs et la méthode de la dissertation et de l\u2019explication de texte.',''],
+ ['mic','Grand oral','Un entraînement chronométré complet : 20 min de préparation, 10 min de présentation et 10 min d\u2019échange. Tu notes tes 2 questions et tu coches ta liste de préparation en 6 points, gardée d\u2019une séance à l\u2019autre.','Avec le Pass Bac'],
+ ['doc','Lecteur audio hors ligne','Écoute une fiche au lieu de la lire, dans le bus ou en marchant, et choisis ta vitesse : ×1, ×1,25 ou ×1,5. Tout se lit sur ton iPhone, sans connexion.',''],
+ ['chart','Simulateur de Mention Bac 2027','Entre tes notes et vois ta moyenne et ta mention estimées, avec les coefficients de la session 2027 : maths anticipées coefficient 2, Grand oral coefficient 8 en voie générale et 12 en voie technologique. Tu vois ce qu\u2019il te manque pour la mention suivante, et tu peux partager ton estimation.',''],
+ ['sujet','Maîtrise des fiches','Marque chaque fiche « À voir », « En cours » ou « Maîtrisé » dans Cours, et suis ton avancement fiche par fiche dans Progrès.',''],
+ ['qcm','Recherche étendue','Retrouve une notion dans les fiches, les méthodes et les sujets d\u2019examen. Les corrigés ne s\u2019affichent pas dans les résultats : tu cherches d\u2019abord par toi‑même.',''],
+ ['cal','Calendrier et Parcoursup','Toutes les dates du bac et de Parcoursup 2027, tes vœux et ton projet de formation, et des rappels pour ne rater aucune échéance.','Gratuit'],
+ ['chart','Tes progrès','Ta série de jours, ce que tu maîtrises par matière, la maîtrise de tes fiches, et les notions à reprendre en priorité avant les épreuves.',''],
+ ['off','Hors connexion, pour tous','Tout est sur ton téléphone : tu révises dans le bus ou sans réseau. Mode sombre, VoiceOver, export et import de ta progression.','Gratuit']
+];
+$('feats').innerHTML=F.map(([i,t,p,f])=>`<article class="feat"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]}</svg></div><h3>${t}</h3><p>${p}</p>${f?`<span class="fr">${f}</span>`:''}</article>`).join('');
+
+/* calendrier */
+const T=[['Février 2027','Bêta gratuite sur TestFlight (visée)','app'],['Printemps 2027','Sortie sur l\u2019App Store (visée)','app'],['18 janvier 2027','Ouverture des vœux Parcoursup',''],['11 mars 2027','Date limite des vœux',''],['1er avril 2027','Confirmation des vœux',''],['14 juin 2027','Philosophie (bac STMG)','bac'],['16 et 17 juin 2027','STMG : management, puis droit et économie','bac'],['21 juin au 2 juillet 2027','Grand oral','bac']];
+const TL=[T[2],T[0],T[3],T[4],T[1],T[5],T[6],T[7]];
+$('tl').innerHTML=TL.map(([d,t,c])=>`<div class="${c}"><b>${d}</b><span>${t}</span></div>`).join('');
+
+/* carte à essayer */
+const C=[
+ ['Droit','Quelles sont les 3 conditions de validité d\u2019un contrat ?','<span class="hl">Consentement, capacité, contenu licite et certain</span> (article 1128 du Code civil).'],
+ ['Économie','Comment calcule‑t‑on le taux de chômage ?','<span class="hl">Nombre de chômeurs / population active × 100</span>. La population active, ce sont les actifs occupés et les chômeurs.'],
+ ['Management','Qu\u2019est-ce que la RSE ?','L\u2019intégration volontaire de <span class="hl">préoccupations sociales et environnementales</span> dans l\u2019activité de l\u2019entreprise et ses relations avec ses <span class="hl">parties prenantes</span> (responsabilité sociétale des entreprises).']
+];
+let i=0,ok=0,ko=0;
+const card=$('card'),bOk=$('bOk'),bKo=$('bKo');
+const setFlip=(on)=>{
+ card.classList.toggle('on',on);
+ card.setAttribute('aria-pressed',on?'true':'false');
+ card.setAttribute('aria-label',on?'Carte retournée : masquer la réponse':'Retourner la carte');
+};
+const show=()=>{
+ const [s,q,a]=C[i];
+ setFlip(false);
+ card.setAttribute('aria-disabled','false');
+ $('dSubj').textContent=s;$('dPos').textContent='Carte '+(i+1)+' sur '+C.length;
+ $('dQ').textContent=q;$('dA').innerHTML=a;
+ bOk.disabled=bKo.disabled=true;
+};
+let busy=false;
+const flip=()=>{if(i>=C.length||busy)return;const on=!card.classList.contains('on');setFlip(on);bOk.disabled=bKo.disabled=!on};
+card.addEventListener('click',flip);
+card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+const sched=g=>{
+ const st=g?['Aujourd\u2019hui','J+3','J+7','J+14','J+30']:['Aujourd\u2019hui','J+1 (demain)','J+3','J+7'];
+ return `<div class="sched" aria-label="Prochains passages de cette carte">${st.map((x,k)=>`<span class="${k===1?'n':''}">${x}</span>`).join('')}</div>`;
+};
+const reduceMotion=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const answer=g=>{
+ if(bOk.disabled||busy)return;
+ busy=true;
+ g?ok++:ko++;
+ const msg=g?'<b>Bien joué.</b> Cette carte reviendra dans 3 jours, puis de plus en plus rarement.':'<b>Pas grave.</b> Elle reviendra dès demain, jusqu\u2019à ce que tu la saches.';
+ i++;
+ bOk.disabled=bKo.disabled=true;
+ /* on retourne d'abord la carte, puis on change son contenu : la réponse suivante ne se voit jamais pendant le retournement */
+ const wasFlipped=card.classList.contains('on');
+ setFlip(false);
+ const next=()=>{
+  if(i<C.length){$('dRes').innerHTML=msg+sched(g);show();card.focus({preventScroll:true})}
+  else{
+   $('dSubj').textContent='Essai terminé';
+   $('dQ').textContent='Terminé : '+ok+' sur '+C.length+' sues du premier coup.';
+   $('dA').textContent='';
+   $('dPos').textContent='3 cartes faites';
+   card.setAttribute('aria-disabled','true');
+   card.setAttribute('aria-label','Essai terminé');
+   $('dRes').innerHTML='<b>Bravo, tu as fait les 3 cartes.</b> '+msg.replace(/^<b>[^<]*<\/b> /,'')+sched(g)+'<p style="margin:12px 0 0">Dans l\u2019appli, c\u2019est comme ça pour les 867 cartes. <a href="#essai" id="again" style="font-weight:700;color:var(--g2)">Recommencer l\u2019essai</a></p>';
+   $('again').addEventListener('click',e=>{e.preventDefault();i=0;ok=0;ko=0;$('dRes').textContent='Retourne la carte pour répondre.';show();card.focus({preventScroll:true})});
+   $('again').focus({preventScroll:true});
+  }
+  busy=false;
+ };
+ if(wasFlipped&&!reduceMotion())setTimeout(next,520);else next();
+};
+bOk.addEventListener('click',()=>answer(true));
+bKo.addEventListener('click',()=>answer(false));
+show();
+
+/* FAQ */
+const Q=[
+ ['Quand l\u2019appli sera‑t‑elle disponible ?','L\u2019appli est en cours de finition. Objectif : une bêta gratuite via TestFlight en février 2027 pour les inscrits en bas de cette page, puis la sortie sur l\u2019App Store au printemps 2027. Ces dates ne sont pas encore garanties : les inscrits recevront la date exacte par e‑mail.'],
+ ['Est‑ce un abonnement ?','Non. Le Pass Bac 2027 se paie une seule fois, 9,99 € TTC, au même prix quelle que soit la date d\u2019achat. Il reste valable jusqu\u2019au 31 juillet 2027. Il ne se renouvelle jamais tout seul.'],
+ ['Qu\u2019est-ce qui est gratuit ?','Sans le Pass : 1 matière de socle complète par filière (droit et économie en STMG ; enseignement scientifique et histoire-géo en général ; STSS en ST2S ; I2D en STI2D ; biochimie en STL), 20 cartes par jour et 3 sujets corrigés STMG, plus le calendrier du bac et de Parcoursup. Sans limite de durée et sans carte bancaire.'],
+ ['Elle existe sur Android ?','Pas pour l\u2019instant : l\u2019appli sort d\u2019abord sur iPhone. Laisse ton e‑mail en précisant que tu es sur Android, ça aide à décider de la suite.'],
+ ['Le contenu est‑il fiable ?','Chaque fiche est rédigée à partir des programmes officiels du bac général et des bacs technologiques publiés au Bulletin officiel, sans rien recopier des manuels ou d\u2019autres sites. Une erreur repérée ? Écris‑nous par le formulaire de cette page : la correction arrive dans la mise à jour suivante. Les 48 sujets corrigés sont écrits pour l\u2019appli : ce ne sont pas des annales officielles. Quatre d\u2019entre eux sont des dossiers complets au format de l\u2019épreuve (2 h en droit et en économie, 4 h en management) ; les autres sont plus courts. Des professeurs de STMG sont invités à relire chaque matière avant la sortie.'],
+ ['Est‑ce une appli officielle de l\u2019Éducation nationale ?','Non. Mention est un projet indépendant, conçu par un élève de STMG. Elle suit le programme officiel mais n\u2019est ni éditée ni validée par le ministère.'],
+ ['Et si je change d\u2019iPhone ?','Le Pass Bac est lié à ton identifiant Apple. Sur un nouveau téléphone, le bouton « Restaurer mes achats » le récupère sans repayer. Ta progression, elle, se transfère avec l\u2019export puis l\u2019import de la progression, dans les Réglages.'],
+ ['Je suis en première STMG, c\u2019est pour moi ?','L\u2019appli est construite pour la terminale. En première, les bases de droit, d\u2019économie et de management te seront utiles, mais une version pour la première est à l\u2019étude : laisse ton e‑mail pour être prévenu.'],
+ ['Quelles données l\u2019appli collecte‑t‑elle ?','Aucune. Il n\u2019y a pas de compte à créer, pas de statistiques envoyées, pas de publicité. Ta progression reste sur ton téléphone ; supprimer l\u2019appli efface tout. Les rappels de révision sont programmés sur l\u2019appareil. Seule l\u2019inscription à la bêta, sur cette page, demande un prénom et un e‑mail, utilisés uniquement pour te prévenir. Pendant la bêta, TestFlight (Apple) transmet aussi ton e‑mail Apple, les rapports de plantage et tes retours.'],
+ ['Quelles filières sont dans l\u2019appli ?','Le bac général : tronc commun (philosophie, enseignement scientifique, histoire-géo) et 8 spécialités (maths, physique-chimie, SVT, SES, HGGSP, NSI, HLP, LLCE anglais). Le bac technologique : STMG, avec le tronc commun et les 4 spécialités mercatique, gestion et finance, RHC et SIG, ainsi que ST2S, STI2D et STL. Les études supérieures (BTS, BUT, L1) sont annoncées comme bientôt disponibles dans l\u2019appli.'],
+ ['Puis‑je être remboursé ?','Les achats passent par l\u2019App Store : une demande de remboursement se fait directement auprès d\u2019Apple, depuis l\u2019historique de tes achats. Si un contenu ne fonctionne pas comme annoncé, écris‑nous aussi : la garantie légale de conformité des contenus numériques s\u2019applique.']
+];
+$('faqL').innerHTML=Q.map(([q,a],k)=>`<details${k===0?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* contact par e-mail */
+$('profBtn').addEventListener('click',()=>{$('fPr').checked=true});
+$('form').addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid'))e.target.removeAttribute('aria-invalid')});
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('fName').value.trim(),mail=$('fMail').value.trim(),err=$('fErr');
+ const fields=['fName','fMail','fOk','fAge'];
+ fields.forEach(id=>$(id).removeAttribute('aria-invalid'));
+ const fail=(id,msg)=>{err.textContent=msg;$(id).setAttribute('aria-invalid','true');$(id).focus();return true};
+ if(!name&&fail('fName','Indique ton prénom.'))return;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)&&fail('fMail','Cette adresse e‑mail ne semble pas valide.'))return;
+ if(!$('fOk').checked&&fail('fOk','Coche la case pour accepter de recevoir l\u2019invitation à la bêta et l\u2019e‑mail de sortie.'))return;
+ if(!$('fAge').checked&&fail('fAge','Si tu as moins de 15 ans, l\u2019accord d\u2019un parent est nécessaire : coche la case avec lui.'))return;
+ err.textContent='';
+ const done=$('fDone');
+ const profil=document.querySelector('input[name="profil"]:checked');
+ const body=["Prénom : "+name,"E-mail : "+mail,"Profil : "+(profil?profil.value:""),"Filière : "+($("fSpe").value||"Non précisée"),"Message : "+$("fMsg").value.trim(),"", "J'accepte de recevoir l'invitation à la bêta et un e-mail à la sortie de Mention.","J'ai 15 ans ou plus, ou un parent fait l'inscription avec moi et donne son accord."].join("\n");
+ window.location.href='mailto:contact@mention-app.fr?subject='+encodeURIComponent('Mention — inscription à la bêta')+'&body='+encodeURIComponent(body);
+ done.textContent="Merci "+name+" ! Envoie le message depuis ta messagerie pour finaliser ton inscription. Si ta messagerie ne s'ouvre pas, écris à contact@mention-app.fr.";
+ done.classList.add('on');
+});
+}
+</script>
+</body>
+</html>
