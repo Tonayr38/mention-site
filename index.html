@@ -477,6 +477,21 @@ form{gap:16px}
 .rgpd{margin:0;font-size:13px;line-height:1.55;color:var(--mut)}
 .rgpd a{color:var(--g2)}
 form .btn{white-space:nowrap;font-size:17px}
+/* comité de relecture */
+#professeurs{background:var(--soft)}
+#professeurs h2{overflow-wrap:break-word}
+#professeurs .lead{max-width:76ch}
+.prof-modes{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:28px 0}
+.prof-modes article{align-self:stretch}
+.prof-modes p:last-child{margin-bottom:0}
+.prof-contact{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+.prof-contact>div p{color:var(--mut)}
+.prof-contact>div a{color:var(--g2);overflow-wrap:anywhere}
+#profForm{border:1px solid var(--line)}
+#profForm .btn{white-space:normal;text-align:center}
+#profForm select{text-overflow:ellipsis}
+@media(min-width:700px){.prof-modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:881px){.prof-contact{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}}
 </style>
 </head>
 <body>
@@ -492,6 +507,7 @@ form .btn{white-space:nowrap;font-size:17px}
   <a href="#contenu">Fonctionnalités</a>
   <a href="#calendrier">Calendrier</a>
   <a href="#prix">Tarif</a>
+  <a href="#professeurs">Professeurs</a>
   <a href="#faq">FAQ</a>
  </div>
  <a class="btn p" href="#contact">Être prévenu</a>
@@ -717,16 +733,56 @@ form .btn{white-space:nowrap;font-size:17px}
  </ul>
 </div></section>
 
-<section class="band"><div class="in sg">
+<section class="band"><div class="in">
  <div>
   <h2>Faite par un élève de STMG, pour toutes les filières du bac.</h2>
   <blockquote>AOJ cherchait une appli qui colle à son programme et qui le fasse vraiment retenir. Elle n'existait pas : il l'a codée.</blockquote>
   <p>Élève de terminale STMG, il la conçoit pour réviser son propre bac 2027.</p>
  </div>
- <div class="prof">
-  <h3>Vous êtes professeur ?</h3>
-  <p>Vous pouvez recevoir l'accès complet pour relire une matière et signaler ce qui doit être corrigé. Chaque retour d'enseignant est lu avec attention.</p>
-  <a class="btn g" href="#contact" id="profBtn">Me contacter en tant que prof</a>
+</div></section>
+
+<section class="band" id="professeurs" aria-labelledby="profTitle"><div class="in">
+ <h2 id="profTitle">Espace Professeurs — Rejoindre le comité de relecture</h2>
+ <p class="lead">Mention est construit par un lycéen de Terminale de 18 ans, avec l’ambition d’offrir aux élèves du Bac 2027 des fiches rigoureuses et conformes aux programmes officiels.</p>
+ <p class="lead">Nous ouvrons un comité de relecture pour améliorer ensemble les 320 fiches de l’application. Professeurs de lycée, enseignants en cours particuliers, agrégés, étudiants en master MEEF ou professeurs retraités : rejoignez-nous pour relire les fiches de votre matière, signaler toute imprécision et co-construire la suite.</p>
+ <div class="prof-modes">
+  <article class="prof">
+   <h3>Relecture rémunérée au forfait</h3>
+   <p>Une rémunération au forfait par matière relue et validée, sur facture, pour les enseignants qui peuvent facturer. Les conditions sont convenues ensemble avant le début de la relecture.</p>
+  </article>
+  <article class="prof">
+   <h3>Partenariat créateurs &amp; enseignants</h3>
+   <p>Vous faites découvrir Mention à vos élèves ou sur vos réseaux sociaux : vous recevez une part des ventes générées grâce à votre lien ou code dédié.</p>
+  </article>
+  <article class="prof">
+   <h3>Accès offert &amp; crédit officiel</h3>
+   <p>Recevez le Pass Bac offert et, avec votre accord, la mention « Relu par [Nom, professeur de …] » sur les matières que vous aurez relues.</p>
+  </article>
+ </div>
+ <div class="prof-contact">
+  <div>
+   <h3>Proposez votre matière</h3>
+   <p>Indiquez la filière et la matière que vous souhaitez relire, ainsi que le mode de collaboration qui vous convient. Nous vous répondrons pour définir ensemble les modalités.</p>
+   <p>Les enseignants de la fonction publique s’assurent, avant toute collaboration rémunérée, de respecter les règles de cumul applicables à leur statut.</p>
+   <p>Vous pouvez aussi écrire directement à <a href="mailto:contact@mention-app.fr">contact@mention-app.fr</a>.</p>
+  </div>
+  <form id="profForm" novalidate aria-labelledby="profFormTitle">
+   <h3 id="profFormTitle">Rejoindre le comité de relecture</h3>
+   <div class="two">
+    <label for="pName">Nom / Prénom ou pseudo<input id="pName" name="nom" autocomplete="name" maxlength="100" required aria-describedby="pErr"></label>
+    <label for="pMail">Email<input id="pMail" name="email" type="email" autocomplete="email" maxlength="150" required aria-describedby="pErr"></label>
+   </div>
+   <div class="two">
+    <label for="pFil">Filière<select id="pFil" name="filiere" required aria-describedby="pErr"><option value="" selected>Choisissez…</option><option>Bac Général</option><option>STMG</option><option>ST2S</option><option>STI2D</option><option>STL</option><option>Plusieurs filières</option></select></label>
+    <label for="pMat">Matière<input id="pMat" name="matiere" maxlength="120" placeholder="Mathématiques, droit, SES…" required aria-describedby="pErr"></label>
+   </div>
+   <label for="pMode">Mode de collaboration souhaité<select id="pMode" name="collaboration" required aria-describedby="pErr"><option value="" selected>Choisissez…</option><option>Relecture au forfait</option><option>Partenariat</option><option>Accès offert &amp; crédit</option><option>À discuter</option></select></label>
+   <label for="pMsg">Message court (facultatif)<textarea id="pMsg" name="message" maxlength="800" placeholder="Votre parcours, vos disponibilités, vos questions…"></textarea></label>
+   <p class="rgpd">Ce formulaire prépare un e-mail dans votre messagerie, que vous envoyez vous-même à contact@mention-app.fr. Données traitées par Mention (AOJ), uniquement pour répondre à votre proposition et organiser la collaboration. Jamais partagées ni vendues, supprimées au plus tard le 31 juillet 2027. Droits et détails : <a href="confidentialite.html">politique de confidentialité</a>.</p>
+   <div class="err" id="pErr" role="alert"></div>
+   <button class="btn g" type="submit">Préparer mon e-mail</button>
+   <div class="ok-msg" id="pDone" role="status"></div>
+  </form>
  </div>
 </div></section>
 
@@ -908,7 +964,27 @@ const Q=[
 $('faqL').innerHTML=Q.map(([q,a],k)=>`<details${k===0?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* contact par e-mail */
-$('profBtn').addEventListener('click',()=>{$('fPr').checked=true});
+/* formulaire du comité de relecture */
+$('profForm').addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid'))e.target.removeAttribute('aria-invalid')});
+$('profForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const ids=['pName','pMail','pFil','pMat','pMode','pMsg'];
+ const v=Object.fromEntries(ids.map(id=>[id,$(id).value.trim()]));
+ const err=$('pErr');
+ ids.forEach(id=>$(id).removeAttribute('aria-invalid'));
+ const fail=(id,msg)=>{err.textContent=msg;$(id).setAttribute('aria-invalid','true');$(id).focus();return true};
+ if(!v.pName&&fail('pName','Indiquez votre nom, votre prénom ou votre pseudo.'))return;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.pMail)&&fail('pMail','Cette adresse e-mail ne semble pas valide.'))return;
+ if(!v.pFil&&fail('pFil','Choisissez votre filière.'))return;
+ if(!v.pMat&&fail('pMat','Indiquez la matière que vous souhaitez relire.'))return;
+ if(!v.pMode&&fail('pMode','Choisissez un mode de collaboration.'))return;
+ err.textContent='';
+ const body=["Nom / Prénom ou pseudo : "+v.pName,"Email : "+v.pMail,"Filière : "+v.pFil,"Matière : "+v.pMat,"Mode de collaboration souhaité : "+v.pMode,"Message : "+(v.pMsg||"Aucun")].join("\n");
+ window.location.href='mailto:contact@mention-app.fr?subject='+encodeURIComponent('Mention — Comité de relecture des professeurs')+'&body='+encodeURIComponent(body);
+ const done=$('pDone');
+ done.textContent="Merci "+v.pName+" ! Envoyez le message depuis votre messagerie pour finaliser votre proposition. Si votre messagerie ne s'ouvre pas, écrivez à contact@mention-app.fr.";
+ done.classList.add('on');
+});
 $('form').addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid'))e.target.removeAttribute('aria-invalid')});
 $('form').addEventListener('submit',e=>{
  e.preventDefault();
