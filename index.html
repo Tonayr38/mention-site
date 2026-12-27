@@ -162,7 +162,7 @@
           "name": "Quelles données l’appli collecte‑t‑elle ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Aucune. Il n’y a pas de compte à créer, pas de statistiques envoyées, pas de publicité. Ta progression reste sur ton téléphone ; supprimer l’appli efface tout. Les rappels de révision sont programmés sur l’appareil. Seule la demande pour être prévenu de la sortie, sur cette page, demande un prénom et un e‑mail, utilisés uniquement pour te prévenir."
+            "text": "Aucune. Il n’y a pas de compte à créer, pas de statistiques envoyées, pas de publicité. Ta progression reste sur ton téléphone ; supprimer l’appli efface tout. Les rappels de révision sont programmés sur l’appareil. L’application iPhone est 100 % hors ligne. Le site web mention-app.fr, lui, utilise Umami Cloud (hébergé dans l’Union européenne) pour mesurer anonymement les visites et les clics, sans cookies, sans publicité et sans données personnelles permettant d’identifier les visiteurs. La demande pour être prévenu de la sortie, sur cette page, demande un prénom et un e‑mail, utilisés uniquement pour te prévenir et jamais transmis à Umami."
           }
         },
         {
@@ -492,7 +492,34 @@ form .btn{white-space:nowrap;font-size:17px}
 #profForm select{text-overflow:ellipsis}
 @media(min-width:700px){.prof-modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:881px){.prof-contact{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}}
+/* 8 entrées de menu : deux lignes sur les petits iPhone, une seule sur tablette */
+@media(max-width:389px){.nl{gap:5px}.nl a{padding:6px 9px}}
+@media(max-width:359px){.nl{gap:4px}.nl a{padding:6px 7px;font-size:13px}}
+@media(min-width:761px) and (max-width:960px){nav.top .in{gap:6px}.nl{flex-wrap:nowrap}.nl a{padding:8px 5px;font-size:14px}nav .btn{padding:8px 11px;font-size:15px}.logo{gap:7px;font-size:17px}}
+@media(min-width:761px) and (max-width:820px){nav.top .in{gap:5px}.nl a{padding:8px 4px;font-size:13px}nav .btn{padding:8px 9px;font-size:14px}.logo i{width:28px;height:28px}}
+@media(min-width:1001px) and (max-width:1140px){.nl{flex-wrap:nowrap}.nl a{padding:10px 8px;font-size:15px;white-space:nowrap}nav .btn{white-space:nowrap}}
+/* mini-QCM */
+.qz{background:var(--lime)}
+.qz .tabs{margin:0 0 16px}
+.tabs button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+:root[data-theme=dark] .tabs button[aria-pressed=true]{background:#7fd1b9;border-color:#7fd1b9;color:#06231c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button[aria-pressed=true]{background:#7fd1b9;border-color:#7fd1b9;color:#06231c}}
+.qz .deck h3{font-size:clamp(20px,2.4vw,24px);line-height:1.25;margin:0 0 16px}
+.qz .deck h3:focus{outline:none}
+.qo{display:grid;gap:10px}
+.qo button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--soft);color:var(--ink);font-weight:600;text-align:left;touch-action:manipulation}
+.qo button:not(:disabled):hover{border-color:var(--g2)}
+.qo button:disabled{cursor:default;opacity:1}
+.qo .good{background:var(--g);border-color:var(--g2);color:#fff}
+.qo .bad{background:var(--ko-bg);border-color:var(--co2);color:var(--ko-ink)}
+.qo small{flex:none;font-size:13px;font-weight:700}
+.qx>*{margin-top:16px}
+.qx>:empty{margin:0}
+.qx b{color:var(--g2)}
+.qx .btn{width:100%;margin:6px 0 4px}
+.qx a{display:block;padding:10px 0;text-align:center;font-size:15px;color:var(--g2)}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="9388e172-ff73-455a-98e2-1bf797287e72"></script>
 </head>
 <body>
 
@@ -504,6 +531,7 @@ form .btn{white-space:nowrap;font-size:17px}
  <div class="nl">
   <a href="#filieres">Filières</a>
   <a href="#essai">Démo</a>
+  <a href="#qcm">QCM</a>
   <a href="#contenu">Fonctionnalités</a>
   <a href="#calendrier">Calendrier</a>
   <a href="#prix">Tarif</a>
@@ -671,6 +699,20 @@ form .btn{white-space:nowrap;font-size:17px}
  </div>
 </div></section>
 
+<section class="band qz" id="qcm" aria-labelledby="qcmTitle"><div class="in tg2">
+ <div>
+  <h2 id="qcmTitle">Teste un QCM du Bac</h2>
+  <p class="lead">Choisis ta filière, réponds, et vois tout de suite <span class="hl">si c'est juste et pourquoi</span>. Une question par filière, tirée des 1 550 QCM de l'appli.</p>
+  <div class="tabs" id="qFil" role="group" aria-label="Choisir la filière du QCM"></div>
+ </div>
+ <div class="deck">
+  <div class="dh"><span class="subj" id="qSubj">QCM Bac 2027</span><span id="qSrc"></span></div>
+  <h3 id="qQ" tabindex="-1">Choisis ta filière pour afficher ta question.</h3>
+  <div class="qo" id="qOpt" role="group" aria-labelledby="qQ"></div>
+  <div class="qx"><div id="qRes" aria-live="polite"></div><div id="qNext" hidden><button class="btn g" id="qAgain" type="button">Tester une autre filière</button><a href="#contact">Être prévenu le 4 janvier</a></div></div>
+ </div>
+</div></section>
+
 <section class="band" id="ecrans"><div class="in">
  <h2>L'appli, écran par écran</h2>
  <p class="lead">Tes fiches avec les mots‑clés surlignés, tes cartes à répétition espacée et tes examens blancs chronométrés.</p>
@@ -812,7 +854,7 @@ form .btn{white-space:nowrap;font-size:17px}
   <label for="fMsg">Message (facultatif)<textarea id="fMsg" name="message" placeholder="Ta question, ta classe, ton lycée…"></textarea></label>
   <label class="chk" for="fOk"><input type="checkbox" id="fOk" required aria-describedby="fErr"><span>J'accepte de recevoir un e‑mail à la sortie de Mention, le 4 janvier 2027.</span></label>
   <label class="chk" for="fAge"><input type="checkbox" id="fAge" required aria-describedby="fErr"><span>J'ai 15 ans ou plus, ou j'ai moins de 15 ans et un parent fait l'inscription avec moi et donne son accord.</span></label>
-  <p class="rgpd">Données traitées par Mention (AOJ), uniquement pour te prévenir le 4 janvier 2027 ou répondre à ta question. Jamais partagées ni vendues, supprimées au plus tard le 31 juillet 2027. Droits et détails : <a href="confidentialite.html">politique de confidentialité</a>.</p>
+  <p class="rgpd">Données traitées par Mention (AOJ), uniquement pour te prévenir le 4 janvier 2027 ou répondre à ta question. Ni vendues, ni utilisées pour de la publicité, supprimées au plus tard le 31 juillet 2027. Seuls ton profil et ta filière sont aussi comptés dans la mesure d'audience anonyme du site (Umami), sans ton prénom, ton e‑mail ni ton message. Droits et détails : <a href="confidentialite.html">politique de confidentialité</a>.</p>
   <div class="err" id="fErr" role="alert"></div>
   <button class="btn p" type="submit">Me prévenir le 4 janvier</button>
   <div class="ok-msg" id="fDone" role="status"></div>
@@ -824,7 +866,7 @@ form .btn{white-space:nowrap;font-size:17px}
   <p><b style="color:#fff">Mention</b>, appli iPhone de révision pour le bac général et les bacs technologiques STMG, ST2S, STI2D et STL.</p>
   <p>Mention n'est pas une application officielle de l'Éducation nationale. Contenus rédigés à partir des programmes officiels publiés au Bulletin officiel.</p>
   <p>Apple, iPhone et App Store sont des marques d'Apple Inc.</p>
-  <p id="confid"><b style="color:#fff">Confidentialité.</b> L'appli ne collecte aucune donnée personnelle : tout reste sur le téléphone. La demande pour être prévenu de la sortie collecte un prénom, un e‑mail, ton profil (élève, parent ou professeur) et, si tu le choisis, ta filière et ton message, sur la base de ton consentement, uniquement pour t'envoyer l'e‑mail de sortie. Ces données sont supprimées au plus tard le 31 juillet 2027 ; tu peux y accéder, les corriger ou les faire effacer à tout moment, et saisir la CNIL (cnil.fr).</p>
+  <p id="confid"><b style="color:#fff">Confidentialité.</b> L'appli iPhone ne collecte aucune donnée : tout reste sur le téléphone. Le site mention-app.fr utilise Umami Cloud (hébergé dans l'Union européenne) pour mesurer anonymement les visites et les clics, sans cookies et sans publicité. La demande pour être prévenu de la sortie collecte un prénom, un e‑mail, ton profil (élève, parent ou professeur) et, si tu le choisis, ta filière et ton message, sur la base de ton consentement, uniquement pour t'envoyer l'e‑mail de sortie. Ces données sont supprimées au plus tard le 31 juillet 2027 ; tu peux y accéder, les corriger ou les faire effacer à tout moment, et saisir la CNIL (cnil.fr).</p>
   <p id="mentions"><b style="color:#fff">Mentions légales.</b> Éditeur et responsable du traitement : AOJ (SIRET en cours d'attribution). Contact : <a href="mailto:contact@mention-app.fr">contact@mention-app.fr</a>. Hébergeur : OVH SAS (OVHcloud), 2 rue Kellermann, 59100 Roubaix, France (ovhcloud.com).</p>
  </div>
  <div>
@@ -841,6 +883,8 @@ form .btn{white-space:nowrap;font-size:17px}
 <script>
 {
 const $=i=>document.getElementById(i);
+/* mesure d'audience : sans effet, et sans erreur, si Umami est absent, bloqué ou pas encore chargé */
+const track=(name,data)=>{try{const p=window.umami&&window.umami.track(name,data);if(p&&p.catch)p.catch(()=>{})}catch(e){}};
 const ck='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const no='<svg viewBox="0 0 24 24" aria-hidden="true" style="opacity:.45"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
 
@@ -947,6 +991,66 @@ bOk.addEventListener('click',()=>answer(true));
 bKo.addEventListener('click',()=>answer(false));
 show();
 
+/* mini-QCM : questions reprises telles quelles du contenu de l'appli (contenu.json) */
+const QZ=[
+ {"f": "Bac général", "m": "Enseignement scientifique", "t": "Produire et transporter l’électricité", "q": "Si l’intensité dans une ligne est divisée par 2, les pertes Joule sont…", "o": ["divisées par 2", "divisées par 4", "inchangées"], "ok": 1, "e": "Les pertes sont proportionnelles au carré de l’intensité."},
+ {"f": "STMG", "m": "Droit", "t": "L’exécution du contrat", "q": "Tu achètes des baskets en ligne et tu changes d’avis. En principe, tu as…", "o": ["7 jours pour te rétracter", "14 jours pour te rétracter", "aucun droit de rétractation"], "ok": 1, "e": "Le Code de la consommation accorde 14 jours pour un contrat conclu à distance, sans avoir à se justifier."},
+ {"f": "ST2S", "m": "STSS", "t": "Santé, bien-être et déterminants de santé", "q": "Le nombre de nouveaux cas de grippe pendant l’hiver mesure…", "o": ["la prévalence", "la mortalité", "l’incidence"], "ok": 2, "e": "On compte les nouveaux cas sur une période donnée."},
+ {"f": "STI2D", "m": "I2D", "t": "Énergie, puissance et rendement", "q": "Un radiateur de 2 000 W fonctionnant 3 h consomme…", "o": ["6 kWh", "0,6 kWh", "2 kWh"], "ok": 0, "e": "2 kW × 3 h = 6 kWh."},
+ {"f": "STL", "m": "Biochimie-biotechnologie", "t": "ADN et biotechnologies", "q": "Après 10 cycles de PCR, une molécule d’ADN donne en théorie…", "o": ["20 copies", "100 copies", "1 024 copies"], "ok": 2, "e": "2¹⁰ = 1 024."}
+];
+const qDone={};
+let qCur=-1;
+$('qFil').innerHTML=QZ.map((z,k)=>`<button type="button" data-k="${k}" aria-pressed="false">${z.f}</button>`).join('');
+const qBtns=[...$('qFil').children];
+const qShow=k=>{
+ qCur=k;
+ const z=QZ[k],pick=qDone[k],seen=pick!==undefined;
+ qBtns.forEach((b,n)=>b.setAttribute('aria-pressed',n===k?'true':'false'));
+ $('qSubj').textContent=z?z.m:'QCM Bac 2027';
+ $('qSrc').textContent=z?'Fiche « '+z.t+' »':'';
+ $('qQ').textContent=z?z.q:'Choisis une autre filière pour continuer.';
+ $('qOpt').innerHTML=z?z.o.map((o,n)=>{
+  const good=seen&&n===z.ok,bad=seen&&n===pick&&!good;
+  return `<button type="button" data-n="${n}"${seen?' disabled':''} class="${good?'good':bad?'bad':''}"><span>${o}</span>${good?'<small>✓ Bonne réponse</small>':bad?'<small>✗ Ta réponse</small>':''}</button>`;
+ }).join(''):'';
+ $('qRes').innerHTML=z&&seen?`<p><b>${pick===z.ok?'Bien joué.':'Pas tout à fait.'}</b> ${pick===z.ok?'':'La bonne réponse : '+z.o[z.ok]+'. '}${z.e}</p>`:'';
+ $('qNext').hidden=!seen;
+};
+$('qFil').addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b||+b.dataset.k===qCur)return;
+ qShow(+b.dataset.k);
+ track('qcm-filiere',{filiere:QZ[qCur].f});
+});
+$('qOpt').addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(!b||qDone[qCur]!==undefined)return;
+ const k=qCur;
+ qDone[k]=+b.dataset.n;
+ qShow(k);
+ $('qQ').focus({preventScroll:true});
+ track('qcm-reponse',{filiere:QZ[k].f,juste:qDone[k]===QZ[k].ok});
+});
+$('qAgain').addEventListener('click',()=>{
+ const n=QZ.findIndex((z,k)=>qDone[k]===undefined);
+ qShow(-1);
+ const b=qBtns[n<0?0:n];
+ b.focus({preventScroll:true});
+ $('qFil').scrollIntoView({block:'center',behavior:reduceMotion()?'auto':'smooth'});
+});
+
+/* clics de navigation et boutons d'action : un seul événement par clic */
+document.addEventListener('click',e=>{
+ const a=e.target.closest&&e.target.closest('a[href^="#"]');
+ if(!a)return;
+ const h=a.getAttribute('href').slice(1),nav=a.closest('nav.top'),plan=a.closest('.plan'),zone=a.closest('section[id],header[id]');
+ const lieu=nav?'navigation':plan?(plan.classList.contains('pass')?'prix-pass':'prix-gratuit'):zone?zone.id:'page';
+ if(h==='contact')track('cta-prevenir',{emplacement:lieu});
+ else if(h==='professeurs')track('cta-professeurs',{emplacement:lieu});
+ else if(nav||a.closest('.cta'))track('nav-clic',{cible:h,emplacement:lieu});
+});
+
 /* FAQ */
 const Q=[
  ['Quand l\u2019appli sera‑t‑elle disponible ?','Mention sort le 4 janvier 2027 sur l\u2019App Store, sur iPhone. Laisse ton prénom et ton e‑mail dans le formulaire en bas de cette page pour recevoir un message le jour de la sortie.'],
@@ -957,13 +1061,19 @@ const Q=[
  ['Est‑ce une appli officielle de l\u2019Éducation nationale ?','Non. Mention est un projet indépendant, conçu par un élève de STMG. Elle suit le programme officiel mais n\u2019est ni éditée ni validée par le ministère.'],
  ['Et si je change d\u2019iPhone ?','Le Pass Bac est lié à ton identifiant Apple. Sur un nouveau téléphone, le bouton « Restaurer mes achats » le récupère sans repayer. Ta progression, elle, se transfère avec l\u2019export puis l\u2019import de la progression, dans les Réglages.'],
  ['Je suis en première STMG, c\u2019est pour moi ?','L\u2019appli est construite pour la terminale. En première, les bases de droit, d\u2019économie et de management te seront utiles, mais une version pour la première est à l\u2019étude : laisse ton e‑mail pour être prévenu.'],
- ['Quelles données l\u2019appli collecte‑t‑elle ?','Aucune. Il n\u2019y a pas de compte à créer, pas de statistiques envoyées, pas de publicité. Ta progression reste sur ton téléphone ; supprimer l\u2019appli efface tout. Les rappels de révision sont programmés sur l\u2019appareil. Seule la demande pour être prévenu de la sortie, sur cette page, demande un prénom et un e‑mail, utilisés uniquement pour te prévenir.'],
+ ['Quelles données l\u2019appli collecte‑t‑elle ?','Aucune. Il n\u2019y a pas de compte à créer, pas de statistiques envoyées, pas de publicité. Ta progression reste sur ton téléphone ; supprimer l\u2019appli efface tout. Les rappels de révision sont programmés sur l\u2019appareil. L\u2019application iPhone est 100 % hors ligne. Le site web mention-app.fr, lui, utilise Umami Cloud (hébergé dans l\u2019Union européenne) pour mesurer anonymement les visites et les clics, sans cookies, sans publicité et sans données personnelles permettant d\u2019identifier les visiteurs. La demande pour être prévenu de la sortie, sur cette page, demande un prénom et un e‑mail, utilisés uniquement pour te prévenir et jamais transmis à Umami.'],
  ['Quelles filières sont dans l\u2019appli ?','Le bac général : tronc commun (philosophie, enseignement scientifique, histoire-géo) et 8 spécialités (maths, physique-chimie, SVT, SES, HGGSP, NSI, HLP, LLCE anglais). Le bac technologique : STMG, avec le tronc commun et les 4 spécialités mercatique, gestion et finance, RHC et SIG, ainsi que ST2S, STI2D et STL. Avec les études supérieures (BTS, BUT et L1), bientôt disponibles, cela fait 8 filières et parcours.'],
  ['Puis‑je être remboursé ?','Les achats passent par l\u2019App Store : une demande de remboursement se fait directement auprès d\u2019Apple, depuis l\u2019historique de tes achats. Si un contenu ne fonctionne pas comme annoncé, écris‑nous aussi : la garantie légale de conformité des contenus numériques s\u2019applique.']
 ];
 $('faqL').innerHTML=Q.map(([q,a],k)=>`<details${k===0?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
+/* le clic sur une question fermée l'ouvre : ni la fermeture ni l'ouverture initiale ne sont comptées */
+$('faqL').addEventListener('click',e=>{
+ const m=e.target.closest('summary');
+ if(m&&!m.parentNode.open)track('faq-clic',{question:m.textContent});
+});
 
-/* contact par e-mail */
+/* contact par e-mail : une demande valide n'est comptée qu'une fois par visite de la page */
+let profSent=false,formSent=false;
 /* formulaire du comité de relecture */
 $('profForm').addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid'))e.target.removeAttribute('aria-invalid')});
 $('profForm').addEventListener('submit',e=>{
@@ -979,6 +1089,7 @@ $('profForm').addEventListener('submit',e=>{
  if(!v.pMat&&fail('pMat','Indiquez la matière que vous souhaitez relire.'))return;
  if(!v.pMode&&fail('pMode','Choisissez un mode de collaboration.'))return;
  err.textContent='';
+ if(!profSent){profSent=true;track('cta-professeurs',{emplacement:'formulaire'})}
  const body=["Nom / Prénom ou pseudo : "+v.pName,"Email : "+v.pMail,"Filière : "+v.pFil,"Matière : "+v.pMat,"Mode de collaboration souhaité : "+v.pMode,"Message : "+(v.pMsg||"Aucun")].join("\n");
  window.location.href='mailto:contact@mention-app.fr?subject='+encodeURIComponent('Mention — Comité de relecture des professeurs')+'&body='+encodeURIComponent(body);
  const done=$('pDone');
@@ -999,6 +1110,7 @@ $('form').addEventListener('submit',e=>{
  err.textContent='';
  const done=$('fDone');
  const profil=document.querySelector('input[name="profil"]:checked');
+ if(!formSent){formSent=true;track('formulaire-prevenir',{profil:profil?profil.value:'Non précisé',filiere:($('fSpe').value||'Non précisée').replace(/ \(.*/,'')})}
  const body=["Prénom : "+name,"E-mail : "+mail,"Profil : "+(profil?profil.value:""),"Filière : "+($("fSpe").value||"Non précisée"),"Message : "+$("fMsg").value.trim(),"", "J'accepte de recevoir un e-mail à la sortie de Mention, le 4 janvier 2027.","J'ai 15 ans ou plus, ou un parent fait l'inscription avec moi et donne son accord."].join("\n");
  window.location.href='mailto:contact@mention-app.fr?subject='+encodeURIComponent('Prévenir pour la sortie de Mention')+'&body='+encodeURIComponent(body);
  done.textContent="Merci "+name+" ! Envoie le message depuis ta messagerie pour finaliser ta demande. Si ta messagerie ne s'ouvre pas, écris à contact@mention-app.fr.";
@@ -1010,15 +1122,18 @@ const selectTab=(t,focus)=>{
  tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;const p=$(x.getAttribute('aria-controls'));if(p)p.hidden=!on});
  if(focus)t.focus();
 };
+/* un même onglet cliqué plusieurs fois de suite ne compte qu'une fois */
+let lastTab=null;
+const trackTab=t=>{if(t!==lastTab){lastTab=t;track('filiere-clic',{filiere:t.firstChild.textContent.trim().replace('Études sup.','Études supérieures')})}};
 tabs.forEach((t,k)=>{
- t.addEventListener('click',()=>selectTab(t,false));
+ t.addEventListener('click',()=>{selectTab(t,false);trackTab(t)});
  t.addEventListener('keydown',e=>{
   let j=null;
   if(e.key==='ArrowRight')j=(k+1)%tabs.length;
   else if(e.key==='ArrowLeft')j=(k-1+tabs.length)%tabs.length;
   else if(e.key==='Home')j=0;
   else if(e.key==='End')j=tabs.length-1;
-  if(j!==null){e.preventDefault();selectTab(tabs[j],true)}
+  if(j!==null){e.preventDefault();selectTab(tabs[j],true);trackTab(tabs[j])}
  });
 });
 if(tabs.length)selectTab(tabs[0],false);
